@@ -1,0 +1,132 @@
+/* ──────────────────────────────────────
+   Salon Page
+   ────────────────────────────────────── */
+.salon-page .wrapper {
+  max-width: var(--wrapper-max-width);
+  margin: 0 auto;
+}
+
+
+.salon-page .salon-store-title {
+ font-family: var(--font-body);
+  font-size: 2rem;
+  color: var(--theme-color);
+  display: block;
+  width: max-content;
+  margin: 40px auto 30px;
+  border-bottom: 2px solid var(--theme-color);
+  text-align: center;
+}
+
+
+.salon-page .salon-card {
+  border: 2px solid var(--theme-color);
+  border-radius: 12px;
+  background: #fff;
+  padding: 36px;
+  margin-bottom: 32px;
+}
+.salon-page .salon-card-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+
+.salon-page .image-wrap {
+  flex: 0 0 45%;
+  position: relative;
+}
+.salon-page .image-wrap img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+}
+.salon-page .salon-icons {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  justify-content: center;
+  width: 100%;
+}
+.salon-page .salon-icons img {
+  width: 64px;
+  height: auto;
+}
+
+/* .info-map*/
+.info-map {
+  text-align: right;
+}
+
+.info-map .map-link {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--theme-color);
+  text-decoration: none;
+  position: relative;
+}
+
+.info-map .map-link::after {
+  content: '→';
+  display: block;
+  font-size: 1.2rem;
+  color: var(--theme-color);
+  line-height: 0.5;
+  margin-top: 0px;
+}
+
+.salon-page .info-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.salon-page .info-wrap .info-item,
+.salon-page .info-wrap .info-links {
+  margin-bottom: 20px;
+}
+
+.salon-page .info-item h4 {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  color: var(--theme-color);
+  margin: 0 0 4px;
+  border-bottom: 1px solid var(--theme-color);
+  padding-bottom: 8px;
+}
+.salon-page .info-item p {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text-color);
+  margin: 0;
+}
+
+
+.salon-page .info-links {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+}
+.salon-page .info-links img {
+  width: 56px;
+  height: auto;
+}
+
+
+@media (max-width: 768px) {
+  .salon-page .salon-card-inner {
+    flex-direction: column;
+  }
+  .salon-page .image-wrap,
+  .salon-page .info-wrap {
+    flex: 1 1 100%;
+  }
+  .salon-page .salon-icons {
+    margin: 8px 0;
+  }
+}

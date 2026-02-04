@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+
+<head>
+    <meta charset="<?php bloginfo('charset'); ?>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <?php wp_title(); ?>
+    <meta property="og:description" content="<?php echo esc_attr(get_bloginfo('description')); ?>">
+    <link href="<?php echo esc_url(get_template_directory_uri()); ?>/css/swiper-bundle.min.css" rel="stylesheet">
+    <link href="<?php echo esc_url(get_template_directory_uri()); ?>/css/style.css" rel="stylesheet">
+    <link href="<?php echo esc_url(get_template_directory_uri()); ?>/css/aos.css" rel="stylesheet">
+    <?php
+    $main_color = get_theme_mod('main_color', '#796444');
+    ?>
+    <style>
+        :root {
+            --maincolor: <?php echo esc_attr($main_color); ?>;
+        }
+    </style>
+    <?php wp_head(); ?>
+</head>
+
+
+<body>
+<?php get_header(); ?>
+<?php wp_body_open(); ?>
+    <main>
+        <section id="one" >
+            <!-- Back to Top Button -->
+<div id="back-to-top" onclick="scrollToTop()">
+    <div class="triangle-up"></div>
+</div>
+            <div class="wrapper" data-aos="fade-up">
+                <div class="section-title">
+                    <h4><?php echo esc_html(get_theme_mod('menu1', __('お知らせ', 'gohan'))); ?></h4>
+                </div>
+                <div class="notice-content">
+                    <h5><?php echo get_theme_mod('section1_title_setting', '台風10号による臨時営業・臨時休業'); ?></h5>
+                    <p><?php echo get_theme_mod('section1_text_setting', 'いつもご利用いただきありがとうございます。台風10号の接近に伴い8月28日（水）・29日（木）の営業は、お客様と従業員の安全を最優先し、臨時営業・臨時休業させていただきます。'); ?></p>
+                </div>
+            </div>
+        </section>
+
+        <?php
+    $menu2 = get_theme_mod('menu2', '料理人');
+    if (!empty($menu2)): ?>
+        <section id="two">
+            <div class="wrapper" data-aos="fade-up">
+                <div class="section-title">
+                <h4><?php echo esc_html(get_theme_mod('menu2', '料理人')); ?></h4>
+                </div>
+                <div class="chef-content">
+                    <div class="chef-image">
+                    <img src="<?php echo esc_url(get_theme_mod('section2_image', get_template_directory_uri() . '/img/chef.jpg')); ?>" alt="">
+                        <p class="chef-name"><?php echo get_theme_mod('section2_name_setting', 'XXXX'); ?></p>
+                    </div>
+                    <div class="chef-description">
+                        <h2 class="text"><?php echo get_theme_mod('section2_title_setting', '技と心'); ?></h2>
+                        <p><?php echo get_theme_mod('section2_text_setting', '長年の経験と卓越した技術を持ち、一貫一貫に心を込めて寿司を握ります。新鮮な食材を最大限に活かし、素材の味わいを引き出すための技術だけでなく、食べる方への感謝と真心を込めてご提供いたします。寿司作りに対する情熱とこだわりが詰まった一貫を、ぜひお楽しみください。「技と心」で創り上げる至福のひとときをお届けします。'); ?>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    <?php endif; ?>
+
+    <section id="three">
+    <div class="wrapper" data-aos="fade-up">
+        <div class="section-title">
+            <h4><?php echo esc_html(get_theme_mod('menu3', __('ランチメニュー', 'gohan'))); ?></h4>
+        </div>
+        <div class="menu-content">
+            <!-- ランチメニュー1 -->
+            <div class="menu-item">
+                <img src="<?php echo esc_url(get_theme_mod('section3_image1', get_template_directory_uri() . '/img/menu.jpg')); ?>" alt="<?php echo esc_attr(get_theme_mod('section3_title1_setting', '四季の彩り寿司セット')); ?>">
+                <div class="menu-description">
+                    <h4><?php echo esc_html(get_theme_mod('section3_title1_setting', '四季の彩り寿司セット')); ?></h4>
+                    <p><?php echo esc_html(get_theme_mod('section3_text1_setting', '新鮮な魚介を使用した寿司セットです。職人が丁寧に握った寿司は、トロやサーモン、エビなど、人気のネタが揃っています。季節の食材を取り入れた多彩な味わいをお楽しみください。')); ?></p>
+                </div>
+            </div>
+
+            <!-- ランチメニュー2 -->
+            <div class="menu-item reverse">
+                <div class="menu-description">
+                    <h4><?php echo esc_html(get_theme_mod('section3_title2_setting', '四季の彩り寿司セット')); ?></h4>
+                    <p><?php echo esc_html(get_theme_mod('section3_text2_setting', '新鮮な魚介を使用した寿司セットです。職人が丁寧に握った寿司は、トロやサーモン、エビなど、人気のネタが揃っています。季節の食材を取り入れた多彩な味わいをお楽しみください。')); ?></p>
+                </div>
+                <img src="<?php echo esc_url(get_theme_mod('section3_image2', get_template_directory_uri() . '/img/menu.jpg')); ?>" alt="<?php echo esc_attr(get_theme_mod('section3_title2_setting', '四季の彩り寿司セット')); ?>">
+            </div>
+
+             <!-- ランチメニュー3 -->
+             <?php if (get_theme_mod('section3_title3_setting')) : ?>
+            <div class="menu-item">
+                <img src="<?php echo esc_url(get_theme_mod('section3_image3', get_template_directory_uri() . '/img/menu.jpg')); ?>" alt="<?php echo esc_attr(get_theme_mod('section3_title3_setting', '四季の彩り寿司セット')); ?>">
+                <div class="menu-description">
+                    <h4><?php echo esc_html(get_theme_mod('section3_title3_setting', '四季の彩り寿司セット')); ?></h4>
+                    <p><?php echo esc_html(get_theme_mod('section3_text3_setting', '新鮮な魚介を使用した寿司セットです。職人が丁寧に握った寿司は、トロやサーモン、エビなど、人気のネタが揃っています。季節の食材を取り入れた多彩な味わいをお楽しみください。')); ?></p>
+                </div>
+            </div>
+            <?php endif; ?>
+
+            <!-- ランチメニュー4 -->
+            <?php if (get_theme_mod('section3_title4_setting')) : ?>
+            <div class="menu-item reverse">
+                <div class="menu-description">
+                    <h4><?php echo esc_html(get_theme_mod('section3_title4_setting', '四季の彩り寿司セット')); ?></h4>
+                    <p><?php echo esc_html(get_theme_mod('section3_text4_setting', '新鮮な魚介を使用した寿司セットです。職人が丁寧に握った寿司は、トロやサーモン、エビなど、人気のネタが揃っています。季節の食材を取り入れた多彩な味わいをお楽しみください。')); ?></p>
+                </div>
+                <img src="<?php echo esc_url(get_theme_mod('section3_image4', get_template_directory_uri() . '/img/menu.jpg')); ?>" alt="<?php echo esc_attr(get_theme_mod('section3_title4_setting', '四季の彩り寿司セット')); ?>">
+            </div>
+            <?php endif; ?>
+        </div>
+    </div>
+</section>
+
+
+
+<?php
+    $menu4 = get_theme_mod('menu4', 'ディナーメニュー');
+    if (!empty($menu4)): ?>
+        <section id="four">
+            <div class="wrapper" data-aos="fade-up">
+                <div class="section-title">
+                <h4><?php echo esc_html(get_theme_mod('menu4', 'ディナーメニュー')); ?></h4>
+                </div>
+                <div class="menu-content">
+                    <!-- ディナーメニュー1 -->
+            <div class="menu-item">
+                <img src="<?php echo esc_url(get_theme_mod('section4_image1', get_template_directory_uri() . '/img/menu.jpg')); ?>" alt="<?php echo esc_attr(get_theme_mod('section3_title1_setting', '四季の彩り寿司セット')); ?>">
+                <div class="menu-description">
+                    <h4><?php echo esc_html(get_theme_mod('section4_title1_setting', '四季の彩り寿司セット')); ?></h4>
+                    <p><?php echo esc_html(get_theme_mod('section4_text1_setting', '新鮮な魚介を使用した寿司セットです。職人が丁寧に握った寿司は、トロやサーモン、エビなど、人気のネタが揃っています。季節の食材を取り入れた多彩な味わいをお楽しみください。')); ?></p>
+                </div>
+            </div>
+
+            <!-- ディナーメニュー2 -->
+            <div class="menu-item reverse">
+                <div class="menu-description">
+                    <h4><?php echo esc_html(get_theme_mod('section4_title2_setting', '四季の彩り寿司セット')); ?></h4>
+                    <p><?php echo esc_html(get_theme_mod('section4_text2_setting', '新鮮な魚介を使用した寿司セットです。職人が丁寧に握った寿司は、トロやサーモン、エビなど、人気のネタが揃っています。季節の食材を取り入れた多彩な味わいをお楽しみください。')); ?></p>
+                </div>
+                <img src="<?php echo esc_url(get_theme_mod('section4_image2', get_template_directory_uri() . '/img/menu.jpg')); ?>" alt="<?php echo esc_attr(get_theme_mod('section3_title2_setting', '四季の彩り寿司セット')); ?>">
+            </div>
+                </div>
+            </div>
+        </section>
+    <?php endif; ?>
+
+    <?php
+    $menu5 = get_theme_mod('menu5', 'インスタグラム');
+    if (!empty($menu5)): ?>
+        <section id="five">
+            <div class="wrapper" data-aos="fade-up">
+                <div class="section-title">
+                <h4><?php echo esc_html(get_theme_mod('menu5', 'インスタグラム')); ?></h4>
+                </div>
+                <div class="ins-content">
+                <blockquote class="instagram-media" data-instgrm-permalink="<?php echo esc_url(get_theme_mod('section5_link1_setting', 'https://www.instagram.com/p/C-TyuMQufHf/')); ?>" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:300px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/C-TyuMQufHf/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">この投稿をInstagramで見る</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/p/C-TyuMQufHf/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank"></a></p></div></blockquote>
+<script async src="//www.instagram.com/embed.js"></script>
+                <blockquote class="instagram-media" data-instgrm-permalink="<?php echo esc_url(get_theme_mod('section5_link2_setting', 'https://www.instagram.com/p/C-TyuMQufHf/')); ?>" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:300px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/C2bU_nCNMnF/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">この投稿をInstagramで見る</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/p/C2bU_nCNMnF/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank"></a></p></div></blockquote>
+<script async src="//www.instagram.com/embed.js"></script>
+                <blockquote class="instagram-media" data-instgrm-permalink="<?php echo esc_url(get_theme_mod('section5_link3_setting', 'https://www.instagram.com/p/C-TyuMQufHf/')); ?>" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:300px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/Ca1eAwGutRO/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">この投稿をInstagramで見る</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/p/Ca1eAwGutRO/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank"></a></p></div></blockquote>
+<script async src="//www.instagram.com/embed.js"></script>
+</div>
+            </div>
+        </section>
+        <?php endif; ?>
+
+        <section id="six">
+            <div class="wrapper" data-aos="fade-up">
+                <div class="section-title">
+                    <h4><?php echo esc_html(get_theme_mod('menu6', __('アクセス', 'gohan'))); ?></h4>
+                </div>
+                <div class="shop-info">
+                    <div class="info-buttons">
+                        <a  class="info-button">
+                            <img src="<?php echo get_template_directory_uri(); ?>/img/tel.svg" alt="Phone Icon"> <?php echo get_theme_mod('custom_phone_number', '012-345-6789'); ?>
+                        </a>
+                        <a href="<?php echo esc_url(get_theme_mod('custom_site_link', 'https://www.hotpepper.jp/')); ?>" class="info-button">
+                            <img src="<?php echo get_template_directory_uri(); ?>/img/web.svg" alt="Reserve Icon"> WEB予約
+                        </a>
+                    </div>
+                    <div class="shop-details">
+                        <div class="shop-address">
+                            <div class="line"><h5 class="label">店名</h5> <span class="shop-name"><?php echo esc_html(get_theme_mod('section6_shop_setting', 'XXXXXXXXXXXXXXXXXXXXXXXX')); ?></span></div>
+                            <div class="line"><h5 class="label">住所</h5> <span class="shop-name"><?php echo esc_html(get_theme_mod('section6_add_setting', 'XXXXXXXXXXXXXXXXXXXXXXXX')); ?></span></div>
+                            <div class="line"><h5 class="label">営業時間</h5> <span class="shop-name"><?php echo esc_html(get_theme_mod('section6_time_setting', 'XXXXXXXXXXXXXXXXXXXXXXXX')); ?></span></div>
+                            <div class="line"><h5 class="label">定休日</h5> <span class="shop-name"><?php echo esc_html(get_theme_mod('section6_hol_setting', 'XXXXXXXXXXXXXXXXXXXXXXXX')); ?></span></div>
+                            <div class="line"><h5 class="label">駐車場</h5> <span class="shop-name"><?php echo esc_html(get_theme_mod('section6_park_setting', 'XXXXXXXXXXXXXXXXXXXXXXXX')); ?></span></div>
+                            <div class="line"><h5 class="label">クレジットカード</h5> <span class="shop-name"><?php echo esc_html(get_theme_mod('section6_card_setting', 'XXXXXXXXXXXXXXXXXXXXXXXX')); ?></span></div>
+                        </div>
+                        <div class="shop-image">
+                        <img src="<?php echo esc_url(get_theme_mod('section6_image', get_template_directory_uri() . '/img/shop.jpg')); ?>"  alt="Shop Image">
+                        </div>
+                    </div>
+                    <div class="map-section">
+                        <iframe
+                            src="<?php echo esc_url(get_theme_mod('googlemap', 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.8354345093746!2d144.963057915317!3d-37.81410797975195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642af0f11fd81%3A0x5045675218ce6e0!2sMelbourne%20VIC%2C%20Australia!5e0!3m2!1sen!2sau!4v1613975040537!5m2!1sen!2sau')); ?>"
+                            width="100%"
+                            height="450"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                        <p class="map-caption">Google MAP</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<?php get_footer(); ?>
+
+<script src="<?php echo esc_url(get_template_directory_uri()); ?>/js/swiper-bundle.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="<?php echo esc_url(get_template_directory_uri()); ?>/js/aos.js" type="text/javascript" charset="utf-8"></script>
+<script src="<?php echo esc_url(get_template_directory_uri()); ?>/js/menu.js" type="text/javascript" charset="utf-8"></script>
+
+<?php wp_footer(); ?>
+
+     <!-- Swiper -->
+ <script>
+        var mySwiper = new Swiper('.swiper', {
+            effect: 'fade',
+            loop: true,
+            fadeEffect: {
+                crossFade: true,
+            },
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+        });
+    </script>
+     <!-- AOS -->
+    <script>
+        AOS.init();
+      </script>
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+/* ──────────────────────────────────────
+   service page
+   ────────────────────────────────────── */
+.service-page .section-block {
+  background-color: var(--bg-color);
+  padding: 60px 0;
+}
+.service-page .section-block .wrapper {
+  max-width: var(--wrapper-max-width);
+  margin: 0 auto;
+}
+.service-page .section-block .block-inner {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.service-page .section-block .block-inner.reverse {
+  flex-direction: row-reverse;
+}
+.service-page .section-block .block-image,
+.service-page .section-block .block-text {
+  flex: 1;
+  min-width: 0;
+}
+.service-page .section-block .block-image img {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.service-page .section-block .block-text h2 {
+  font-family: var(--font-sans);
+  font-size: 2rem;
+  color: var(--theme-color);
+  margin: 0 0 8px;
+}
+.service-page .section-block .block-text h4 {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--theme-color);
+  margin: 0 0 16px;
+}
+.service-page .section-block .block-text p {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: #333;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+/* 「MORE」ボタン */
+.service-page .section-block .more-button {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--theme-color);
+  border: 2px solid var(--theme-color);
+  border-radius: 20px;
+  padding: 8px 40px;
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+.service-page .section-block .more-button:hover {
+  background-color: var(--accent-color);
+  color: #fff;
+  border: 2px solid var(--accent-color);
+}
+
+
+@media (max-width: 768px) {
+ .service-page .section-block .block-inner,
+  .service-page .section-block .block-inner.reverse {
+    flex-direction: column;
+  }
+
+  .service-page .section-block .block-inner .section-tittle{
+    max-width: 100%;
+    width: 100%;
+    text-align: center;
+  }
+
+  .service-page .section-block{
+  padding:30px 0;
+}
+}

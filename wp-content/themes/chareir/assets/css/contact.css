@@ -1,0 +1,118 @@
+/* ============================
+   Contact
+   ============================ */
+
+.contact-form-section {
+  border: 2px solid var(--theme-color);
+  border-radius: 12px;
+  margin: 40px auto;
+  padding: 40px 16px;
+  max-width: var(--wrapper-max-width);
+  box-sizing: border-box;
+}
+
+.contact-form-header {
+  background-color: var(--theme-color);
+  padding: 24px;
+  border-radius: 8px 8px 0 0;
+  text-align: center;
+  color: #fff;
+  margin: -40px -16px 32px;
+}
+label{
+  font-family: var(--font-body);
+  color: var(--theme-color);
+  font-size: 1rem;
+}
+
+form{
+      padding: 0 20px;
+}
+.yellow{
+  color: var(--accent-color);
+}
+.contact-form-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 2.5rem;
+  color: #fff;
+}
+
+.contact-form-subtitle {
+  margin: 8px 0 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.wpcf7-spinner {
+    display: none !important;
+}
+
+.two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 24px;
+}
+
+
+.full-width {
+  margin-bottom: 24px;
+}
+
+
+.cf7-input,
+.cf7-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px 10px;
+  border: 1px solid var(--theme-color);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: #333;
+}
+
+
+.cf7-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+
+.submit-row {
+  text-align: center;
+}
+.cf7-submit-button {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: #fff;
+  background-color: var(--theme-color);
+  border: 2px solid var(--theme-color);
+  border-radius: 20px;
+  padding: 10px 40px;
+  cursor: pointer;
+  transition: background-image 0.3s ease, color 0.3s ease;
+}
+.cf7-submit-button:hover {
+  background-image: linear-gradient(90deg, var(--theme-color), var(--accent-color));
+  color: #fff;
+}
+
+
+@media (max-width: 768px) {
+  .two-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form-title{
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 456px) {
+
+  .contact-form-title{
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,379 @@
+@charset "utf-8";
+
+/* 全体の設定
+---------------------------------------------------------------------------*/
+body {
+	margin: 0px;padding: 0px;
+	color: #666;
+	font-family: "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", "メイリオ", Meiryo, Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+	font-size: 14px;
+	line-height: 1.5;
+	-webkit-text-size-adjust: none;
+	background: #fff;
+}
+html,body {
+	height: 100%;
+	min-height: 100%;
+}
+h1,h2,h3,h4,h5,p,ul,ol,li,dl,dt,dd,form,figure,form {
+	margin: 0px;
+	padding: 0px;
+	font-size: 100%;
+}
+ul {
+	list-style-type: none;
+}
+ol {
+	padding-left: 40px;
+	padding-bottom: 15px;
+}
+img {
+	border: none;
+	max-width: 100%;
+	height: auto;
+	vertical-align: middle;
+}
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+a {
+	-webkit-transition: 0.5s;
+	transition: 0.5s;
+}
+a:hover {
+}
+
+/* ボディ
+---------------------------------------------------------------------------*/
+#wrapper {
+	background: #f0f0f0;
+	position: relative;
+	min-height: 100%;
+	padding: 0px;
+}
+
+/* ヘッダー
+---------------------------------------------------------------------------*/
+header {
+	padding: 25px 10px;
+	background: #c59966;
+	color: #fff;
+	text-align: center;
+}
+header h1 {
+	font-weight: 400;
+	font-size: 20px;
+	line-height: 1.4;
+	max-width: 600px;
+	margin: 0px auto 5px;
+}
+header h1 span {
+	white-space: nowrap;
+}
+header h2.sub_ttl {
+	font-weight: 400;
+	font-size: 16px;
+	max-width: 600px;
+	margin: 0px auto;
+}
+
+/* コンテンツ
+---------------------------------------------------------------------------*/
+.contents {
+	clear: both;
+	margin: 0px auto;
+	overflow: hidden;
+	box-sizing: border-box;
+}
+.contents section {
+	width: 100%;
+}
+
+/* フッター
+---------------------------------------------------------------------------*/
+footer {
+	clear: both;
+	background: #c59966;
+	color: #fff;
+	text-align: center;
+	padding: 8px 0px;
+	width: 100%;
+}
+footer a {
+	color: #fff;
+	text-decoration: none;
+}
+footer a:hover {
+	color: #fff;
+}
+small {
+	font-size: 12px;
+}
+
+/* 入力フォーム
+---------------------------------------------------------------------------*/
+.form_box {
+	width: 100%;
+	max-width: 620px;
+	padding: 10px;
+	margin: 0px auto;
+}
+.form_ttl_box {
+	background: #808080;
+	padding: 8px;
+	width: 100%;
+	margin: 0px 0px 5px;
+	text-align: center;
+	color: #fff;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.5;
+}
+.form_ttl_box h3 {
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.5;
+}
+form {
+	width: 100%;
+	margin: 0px auto;
+}
+.lead_box {
+	background: #fff;
+	padding: 15px 15px 5px;
+	width: 100%;
+	margin: 0px 0px 5px;
+}
+.lead_box p {
+	margin: 0px 0px 10px;
+}
+.general_box {
+	background: #fff;
+	padding: 15px;
+	width: 100%;
+	margin: 0px 0px 5px;
+}
+span.necessary {
+	display: inline-block;
+	background: #ee0000;
+	color: #fff;
+	font-weight: 400;
+	margin-left: 8px;
+	font-size: 12px;
+	padding: 2px;
+	border-radius: 3px;
+	line-height: 1.0;
+	vertical-align: 1px;
+}
+.btn_box {
+	display: flex;
+	justify-content: center;
+	background: #fff;
+	padding: 15px 15px 10px;
+	margin: 0px 0px 5px;
+	position: relative;
+}
+form fieldset {
+	display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    background: #fff;
+    padding: 15px 15px 10px;
+    margin: 0px 0px 5px;
+}
+fieldset .change_layout_box {
+	width: 100%;
+	display: block;
+}
+fieldset .label_box > label {
+	display: block;
+	margin: 0px 0px 5px;
+	margin-right: 1em;
+	font-weight: 700;
+}
+form input,
+form textarea,
+form select {
+	display: block;
+	width: 100%;
+	border: 1px solid #ddd;
+	margin: 0px 0px 5px;
+	padding: 5px 8px;
+}
+form input[type=submit] {
+	border: none;
+	outline: none;
+	display: block;
+	line-height: 35px;
+	width: 160px;
+	text-align: center;
+	color: #fff;
+	background: #666;
+	border-radius: 5px;
+	cursor:pointer;
+	box-sizing: content-box;
+	transition: 0.2s ease all;
+	margin: 0px 0px 5px;
+	box-shadow: 2px 2px 0px #ddd;
+	position: relative;
+}
+form input[type=submit]:hover {
+	background: #999;
+}
+form input[type=submit]:active {
+	background: #999;
+	box-shadow: none;
+	position: relative;
+	top: 2px;
+	left: 2px;
+}
+form input[type=radio],
+form input[type=checkbox] {
+	display: inline-block;
+	width: auto;
+	margin-right: 5px;
+	margin-bottom: 0px;
+}
+.label_box {
+	width: 100%;
+	border-bottom: 1px solid #ddd;
+	margin-bottom: 10px;
+}
+.item_box {
+	width: 100%;
+}
+.item_box fieldset.radio,
+.item_box fieldset.check {
+	display: inline-block;
+	width: auto;
+	background: none;
+	padding: 0px;
+	margin-right: 2em;
+}
+.item_box fieldset.radio label,
+.item_box fieldset.check label {
+	display: flex;
+	align-items: center;
+	margin: 0px;
+}
+::placeholder {
+  color: #aaa;
+}
+
+/* 個人情報保護方針
+---------------------------------------------------------------------------*/
+p.policy_lead {
+	margin: 0px 0px 10px;
+}
+div.policy_box {
+	border: 1px solid #ddd;
+	padding: 10px 10px 0px;
+	margin: 0px 0px 14px;
+	width: 100%;
+	height: 12em;
+	overflow-y: scroll;
+	overflow-x: hidden;
+}
+.policy_box h4 {
+	font-weight: 700;
+	font-size: 14px;
+	margin: 0px 0px 16px;
+	padding: 0px 0px 8px;
+	border-bottom: 1px solid #ddd;
+}
+.policy_check {
+	border: 1px solid #ddd;
+	padding: 15px;
+	text-align: center;
+}
+.policy_check label {
+	margin: 0px;
+}
+dl.policy {
+	margin: 0px;
+}
+dl.policy dt {
+	margin: 0px;
+}
+dl.policy dd {
+	margin: 0px 0px 1em;
+}
+dl.policy dd:last-of-type {
+	margin: 0px 0px 10px;
+}
+	
+/* サイトへのリンク
+---------------------------------------------------------------------------*/
+p.site_link {
+	font-size: 14px;
+}
+
+/* エラーメッセージ
+---------------------------------------------------------------------------*/
+.error_msg {
+	color: #ee0000;
+}
+
+/* 送信完了
+---------------------------------------------------------------------------*/
+.complete {
+	font-weight: 700;
+}
+
+
+/* 画面幅576px以上の設定
+---------------------------------------------------------------------------*/
+@media screen and (min-width:576px){
+	header {
+		padding: 30px 10px;
+	}
+	.lead_box {
+		padding: 20px 20px 10px;
+	}
+	form.inquiry fieldset {
+		display: flex;
+		flex-direction: row;
+		justify-content: center;
+		align-items: center;
+	}
+	fieldset .change_layout_box {
+		display: flex;
+		flex-direction: row;
+		justify-content: center;
+		align-items: center;
+	}
+	.label_box {
+		width: 12em;
+		border-bottom: none;
+		margin-bottom: 0px;
+	}
+	.item_box {
+		width: calc( 100% - 12em );
+	}
+}
+
+/* 画面幅768px以上の設定
+---------------------------------------------------------------------------*/
+@media screen and (min-width:768px){
+}
+
+/* 画面幅992px以上の設定
+---------------------------------------------------------------------------*/
+@media screen and (min-width:992px){
+}
+
+/* 画面幅1200px以上の設定
+---------------------------------------------------------------------------*/
+@media screen and (min-width:1200px){
+}
+
+
+/* Bootstrap上書き
+---------------------------------------------------------------------------*/
+.row {
+	margin-right: 0px;
+	margin-left: 0px;
+}
+
